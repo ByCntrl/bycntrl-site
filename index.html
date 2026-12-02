@@ -235,7 +235,9 @@ textarea{min-height:130px;resize:vertical}
 .about-copy p{font-size:17px;max-width:38em}
 .about-copy .mute{color:var(--mute)}
 .family{display:flex;flex-wrap:wrap;gap:10px}
-.family span{background:var(--soft);padding:8px 14px;font-weight:500;font-size:15px}
+.family span,.family a{background:var(--soft);padding:8px 14px;font-weight:500;font-size:15px}
+.family a{text-decoration:none;border-bottom:2px solid var(--red)}
+.family a:hover{background:var(--ink);color:#fff}
 .quick{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
 .quick li{border-top:1px solid var(--line);padding:12px 0;font-weight:500;display:grid}
 .quick b{font-size:13px;font-weight:500;color:var(--mute)}
@@ -570,7 +572,7 @@ form.main{grid-template-columns:minmax(0,1fr)}
         <li><b>Alum</b>University of South Florida</li>
       </ul>
       <p class="mute">Also from Tyler</p>
-      <div class="family"><span>Evolution of Fashion</span><span>Model Evolve</span><span>Headshots &amp; Hustle</span></div>
+      <div class="family"><a href="https://eofhaus.com" target="_blank" rel="noopener">Evolution of Fashion</a><span>Model Evolve</span><span>Headshots &amp; Hustle</span></div>
       <div class="ctas"><a class="btn ghost" href="#contact">Collaborate with Tyler</a></div>
     </div>
   </div>
