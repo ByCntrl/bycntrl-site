@@ -227,6 +227,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
 textarea{min-height:130px;resize:vertical}
 .msg{font-size:14px;min-height:1.4em;color:var(--redink)}
 .hustle .msg{color:#c4000b}
+.hh3-flyer{display:block;width:100%;max-width:460px;height:auto;justify-self:end;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.hustle #waitlist{margin-top:28px;max-width:520px}
+@media(max-width:1000px){.hh3-flyer{justify-self:start}}
 .hidden{position:absolute;left:-9999px}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px 72px;align-items:center}
@@ -547,9 +550,8 @@ form.main{grid-template-columns:minmax(0,1fr)}
     <div>
       <h2>Headshots &amp; Hustle 3 <span>Ownership.</span></h2>
       <p>Tyler's signature entrepreneur mixer is back for its third edition. Fresh headshots, real connections and local vendors, all in one room. This year's theme is taking ownership of your brand.</p>
-      <div class="facts"><b>January 2027</b><b>CoHatch West Tampa</b><b>Past editions: 75 to 100 entrepreneurs</b></div>
-    </div>
-    <form class="card" id="waitlist" name="hustle-waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <div class="facts"><b>Saturday, January 23, 2027</b><b>CoHatch West Tampa</b><b>Past editions: 75 to 100 entrepreneurs</b></div>
+      <form class="card" id="waitlist" name="hustle-waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="hustle-waitlist">
       <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
       <h3>Get on the list.</h3>
@@ -558,6 +560,8 @@ form.main{grid-template-columns:minmax(0,1fr)}
       <button class="btn red" type="submit">Join the list</button>
       <p class="msg" role="status"></p>
     </form>
+    </div>
+    <img class="hh3-flyer" src="/assets/hh3-flyer.jpg" alt="Headshots &amp; Hustle Vol. III, Ownership. Saturday, January 23, 2027 at CoHatch West Tampa" width="1080" height="1350" loading="lazy">
   </div>
 </section>
 
@@ -655,14 +659,14 @@ form.main{grid-template-columns:minmax(0,1fr)}
     {k:'Brand partnership', t:'Headshots & Health: Florida Blue Cross & Blue Shield', pos:'center 12%', ph:Array.from({length:37},(_,n)=>`/assets/fb/${n+1}.jpg`), d:'Company headshots, brand activations and influencer marketing events for Florida Blue.'},
     {k:'Signature event', t:'Headshots & Hustle 1', ph:Array.from({length:44},(_,n)=>`/assets/hh1b/${n+1}.jpg`), vids:[6,8,2,4].map(n=>`/assets/hh1v/c${n}`), cv:'/assets/hh1-cover.jpg', d:"The first edition of Tyler's entrepreneur mixer. Fresh headshots, local vendors and real connections."},
     {k:'Signature event', t:'Headshots & Hustle 2', ph:Array.from({length:99},(_,n)=>`/assets/hh2/${n+1}.jpg`), cv:'/assets/hh2-cover.jpg', d:'The second edition. More headshots, more vendors and more entrepreneurs in one room.'},
-    {k:'Coming January 2027', t:'Headshots & Hustle 3: Ownership', type:'soon', d:'The third edition lands at CoHatch West Tampa. Get on the list to hear first when tickets and sponsor spots open.'}
+    {k:'Saturday, January 23, 2027', t:'Headshots & Hustle 3: Ownership', type:'soon', d:'The third edition lands at CoHatch West Tampa. Get on the list to hear first when tickets and sponsor spots open.'}
   ];
   const port = document.getElementById('port');
   const esc = t => t.replace(/&/g,'&amp;');
   port.innerHTML = projects.map((p,i)=>{
     if (p.type==='video') return `<a class="pc vidcard" href="${p.ig}" target="_blank" rel="noopener"><div class="cover vid"><img src="${p.th}" alt="" loading="lazy"><i class="pb"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></i><span class="count">Watch the reel</span></div><span class="kind">${p.k}</span><h3>${esc(p.t)}</h3><p>${p.d}</p><span class="open">Watch on Instagram</span></a>`;
     if (p.type==='link') return `<button class="pc linkcard vidcard" type="button" data-i="${i}"><div class="cover vid"><img src="${p.th}" alt="" loading="lazy" style="object-position:left top"><i class="pb"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></i><span class="count">Live demo</span></div><span class="kind">${p.k}</span><h3>${esc(p.t)}</h3><p>${p.d}</p><span class="open">Watch the demo</span></button>`;
-    if (p.type==='soon') return `<a class="pc soon" href="#hustle"><div class="cover"><span class="big">H&amp;H 3</span><span class="count">Coming soon</span></div><span class="kind">${p.k}</span><h3>${esc(p.t)}</h3><p>${p.d}</p><span class="open">Get on the list</span></a>`;
+    if (p.type==='soon') return `<a class="pc soon" href="#hustle"><div class="cover"><img src="/assets/hh3-flyer.jpg" alt="" loading="lazy" style="object-position:center 6%"></div><span class="kind">${p.k}</span><h3>${esc(p.t)}</h3><p>${p.d}</p><span class="open">Get on the list</span></a>`;
     return `<button class="pc" type="button" data-i="${i}"><div class="cover">${p.ph?`<img src="${p.cv||p.ph[0]}" alt="" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}><span class="count">View ${p.ph.length} photos</span>`:`${cam}<span class="count">View album</span>`}</div><span class="kind">${p.k}</span><h3>${esc(p.t)}</h3><p>${p.d}</p><span class="open">Open the album</span></button>`;
   }).join('');
   const dlg = document.getElementById('dlg');
